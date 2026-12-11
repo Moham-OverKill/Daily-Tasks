@@ -4668,7 +4668,7 @@ class AddTaskDialog(QDialog):
         self.or_label = QLabel(" or ")
         icon_row.addWidget(self.or_label)
         
-        self.custom_img_btn = QPushButton("Custom Image")
+        self.custom_img_btn = QPushButton("Upload")
         self.custom_img_btn.setCursor(Qt.PointingHandCursor)
         self.custom_img_btn.clicked.connect(self._on_custom_image)
         icon_row.addWidget(self.custom_img_btn)
@@ -5497,12 +5497,7 @@ class AddNoteDialog(QDialog):
         self.select_icon_btn.clicked.connect(self._show_icon_picker)
         icon_row.addWidget(self.select_icon_btn)
 
-        self.shape_toggle_btn = QPushButton("Shape: Circle" if self.selected_shape == 'circle' else "Shape: Square")
-        self.shape_toggle_btn.setCursor(Qt.PointingHandCursor)
-        self.shape_toggle_btn.clicked.connect(self._toggle_shape)
-        icon_row.addWidget(self.shape_toggle_btn)
-
-        self.custom_img_btn = QPushButton("Custom Image")
+        self.custom_img_btn = QPushButton("Upload")
         self.custom_img_btn.setCursor(Qt.PointingHandCursor)
         self.custom_img_btn.clicked.connect(self._on_custom_image)
         icon_row.addWidget(self.custom_img_btn)
@@ -5573,8 +5568,6 @@ class AddNoteDialog(QDialog):
 
     def _set_shape(self, shape):
         self.selected_shape = 'square' if shape == 'square' else 'circle'
-        if hasattr(self, 'shape_toggle_btn'):
-            self.shape_toggle_btn.setText("Shape: Circle" if self.selected_shape == 'circle' else "Shape: Square")
         self._update_icon_preview()
 
     def _toggle_shape(self):
